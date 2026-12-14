@@ -1,0 +1,6 @@
+{
+  "name": "@maubots/frame",
+  "private": true,
+  "type": "module",
+  "version": "1.5.1"
+}

@@ -1,0 +1,20 @@
+{
+  "open": false,
+  "channel": "prod",
+  "server": "https://license.maubots.com",
+  "version": "1.5.1",
+  "lease_keys": {
+    "lease-prod-1": "Y1X1AHKLa2i8cj-Uf789ZpKiR8GPUgu8rKvT_3c5zRg"
+  },
+  "release_keys": {
+    "release-prod-1": "NYN_DpF3QLuJDjCiVf_XRFpyouKCB656vY92G4_QVFY"
+  },
+  "reelcrew": {
+    "server": "https://reelcrew.io",
+    "channel": "prod",
+    "release_keys": {
+      "release-prod-1": "oCbC9mlUVmr1Uw5PncOc8fLWZggBZNAOzYQYPJSrAds"
+    }
+  },
+  "plugin_key": "therichardngai-code.maubots"
+}

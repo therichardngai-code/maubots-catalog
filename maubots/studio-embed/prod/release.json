@@ -1,0 +1,15 @@
+{
+  "manifest": {
+    "kind": "studio-embed",
+    "product": "studio-embed",
+    "version": "0.2.66",
+    "channel": "prod",
+    "released_at": "2026-12-10T13:41:13.623Z",
+    "sha256": "d9ab9350c9ac7d87ac8469feb2f54b9aa3a0a1b7660946b78259a963f5d54f15",
+    "size": 216556,
+    "embed_api": 1,
+    "notes": "452f21a fix(license): read the Windows machine id with PowerShell when reg.exe gives none (#576); 6db71fb feat(studio): the page in a host's panel and the studio-embed bundle (group 4) (#573); 9a1553c feat(studio): the embed contract: routes, media, events, reveal, projects and show (stacked on #570) (#572); be4732b feat: partner-only and core-only products, the partner re-order and the Studio bundle route (#571); d2174e2 feat(studio): studio embed serves a project's video in pieces over stdio for a host panel (#570)"
+  },
+  "kid": "release-prod-1",
+  "sig": "TvAA1yhLqwMPfi4niU5Dm5QONI87kymJK6ie3EKhFYk4FqePrfzBqnmuYeWFE4tmsNl4pfyrzA7oIZ2ReBl9AQ"
+}

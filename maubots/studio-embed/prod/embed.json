@@ -1,0 +1,16 @@
+{
+  "embedApi": 1,
+  "cli": "0.2.66",
+  "channel": "prod",
+  "files": {
+    "README.md": "b3d753a6a173af8f2bd1c01b8a7acd52e6a7bba70aa1ba62f5016d9f62af4445",
+    "app.js": "8f621bb4e3a370c96408be9dd7b6d710bff03a12f2bd4ed0d164e96a4f3f7c9d",
+    "embed-player.js": "602c036b100d54483b4de04563d820ae44f8bab9cec4cabb0d4832c8ebe47177",
+    "host-transport.js": "a3202e1d857a3fbfab1bcf20c4161ac82957707524c918a406f6b8e0d1791103",
+    "index.html": "bcc005c380e435d099dcd2c16c26e8fffd9ba127a81aa12cc21d42cb40865d06",
+    "licenses/ofl-jetbrains-mono.txt": "b2fe5e8987594e9ffd1d2ca52a2f5d73eb8335243893c5d6254b5ad69269591d",
+    "licenses/ofl-space-grotesk.txt": "564ce565c371c5e5bbf286006565a7c9aa55a9f56e7ca58d56e05d649dd61a72",
+    "studio-host.mjs": "54e5d20daa9b63bb5b1f491a1b4f81d96d0a3feedbc00f5ca0858a4880f85f1b",
+    "style.css": "54e2e3ceaef9a11e3770f25b463690100ba01c401188d6a6cf66c08abbfc7b3a"
+  }
+}

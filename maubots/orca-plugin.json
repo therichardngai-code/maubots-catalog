@@ -1,0 +1,52 @@
+{
+  "manifestVersion": 2,
+  "id": "maubots",
+  "name": "MauBots",
+  "version": "1.5.1",
+  "description": "Khung MauBots: cài các bot mẫu vào bot Orca của tổ chức, nối Pancake, Nhanh và Telegram, mỗi bot dùng kết nối riêng của mình.",
+  "license": "UNLICENSED",
+  "engines": {
+    "orca": ">=1.4.248"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "bundle/worker.mjs",
+  "contributes": {
+    "panels": [
+      {
+        "id": "maubots",
+        "title": "MauBots",
+        "icon": "bot",
+        "entry": "src/panel/app.ts",
+        "ui": "html"
+      }
+    ],
+    "statusBarItems": [
+      {
+        "id": "maubots-status",
+        "text": "MauBots: khởi động",
+        "icon": "bot",
+        "tone": "neutral",
+        "tooltip": "MauBots: trạng thái",
+        "command": "maubots.status"
+      }
+    ],
+    "commands": [
+      {
+        "id": "maubots.status",
+        "title": "MauBots: Xem trạng thái"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "storage:own"
+    },
+    {
+      "kind": "secrets:own"
+    },
+    {
+      "kind": "notifications:show"
+    }
+  ]
+}
