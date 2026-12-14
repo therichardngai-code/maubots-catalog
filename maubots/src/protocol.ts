@@ -4,6 +4,7 @@ export {}
 import type { BotPicture } from './panel/bot-picture.ts'
 export type { BotPicture }
 import type { Answer, StartAnswer } from './video/studio-service.ts'
+import type { FolderAnswer } from './video/folder-list.ts'
 import type { EditAnswer, ExportState, JobView, PreviewState, VideoCurrent as VideoCurrentRow } from './video/video-service.ts'
 import type { EditOp } from './video/job-edits.ts'
 
@@ -441,6 +442,10 @@ declare module 'orca' {
     'studio.subscribe': { input: { project: string | null }; output: StudioReply }
     'studio.unsubscribe': { input: { id: string }; output: StudioReply }
     'studio.reveal': { input: { project: string; path: string }; output: StudioReply }
+    /** The folder chooser of "Open folder…": one folder's subfolders with the start points; the choice, and the cancel. Both end in a `picked` event. */
+    'studio.folders': { input: { path?: string }; output: StudioReply<FolderAnswer> }
+    'studio.folder.choose': { input: { path: string }; output: StudioReply<{ ok: true }> }
+    'studio.folder.cancel': { input: Record<string, never>; output: { ok: true } }
     /** Phòng sửa: the video the page opened, its job, the edits, the base draft and Xuất. */
     'video.current': { output: VideoCurrent }
     'video.job.get': { input: { project: string; name: string }; output: VideoJobView }
@@ -465,6 +470,8 @@ declare module 'orca' {
     'frame.updateAvailable': { notice: FrameNoticeView | null }
     /** What the embed pushes (`{event, data}`), for the Studio page's subscriptions. */
     'studio.event': { event: string; data?: unknown; project?: string | null }
+    /** "Open folder…" was pressed in the Studio page: it shows MauBots' own folder chooser. */
+    'studio.pickFolder': Record<string, never>
     /** The bot asked to show a project: the panel offers "Mở Xưởng Video"; an open Studio page goes to it. */
     'video.show': { project: string; video?: string; at?: number; dir?: string }
     /** A file of the open project changed (an edit, the bot's work, a new render). */

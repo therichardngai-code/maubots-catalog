@@ -3,6 +3,8 @@
 // The object is set after the worker's answer to `studio.start`, so its `state` is final (the bundle's README, "States").
 import { mountBar } from './top-bar.ts'
 import { joinRoute, requestInput, unwrap, type Wire } from './host-logic.ts'
+import { openChooser } from './folder-chooser.ts'
+import type { FolderAnswer } from '../video/folder-list.ts'
 
 /** Every request of the page to the worker: the input is cleaned of `undefined` keys, which Orca refuses (host-logic.ts). */
 const ask = <T>(name: string, input: unknown): Promise<T> => (orca.plugin.request as (n: string, i?: unknown) => Promise<T>)(name, requestInput(input))
@@ -27,6 +29,28 @@ async function boot(): Promise<void> {
   orca.plugin.on('studio.event', (event) => deliver(event as Event))
   // The bot asked to show a project while this page is open: the page opens it like an embed `show`.
   orca.plugin.on('video.show', (show) => deliver({ project: null, event: 'show', data: show }))
+  // "Open folder…" of the Studio home: MauBots' own folder chooser opens (never an operating system dialog). Its end reaches the page as
+  // the `picked` event the worker posts; when the worker cannot be asked, the page is told here so it does not wait for ever.
+  const picked = (data: unknown): void => deliver({ project: null, event: 'picked', data })
+  orca.plugin.on('studio.pickFolder', () =>
+    openChooser({
+      list: (path) => unwrap(ask<Wire<FolderAnswer>>('studio.folders', path === undefined ? {} : { path })),
+      choose: async (path) => {
+        try {
+          await unwrap(ask<Wire>('studio.folder.choose', { path }))
+        } catch (error) {
+          picked({ error: { code: 'studio.embed_error', message: error instanceof Error ? error.message : String(error) } })
+        }
+      },
+      cancel: async () => {
+        try {
+          await orca.plugin.request('studio.folder.cancel', {})
+        } catch {
+          picked({ cancelled: true })
+        }
+      },
+    }),
+  )
   let answer: Awaited<ReturnType<typeof startAnswer>>
   try {
     answer = await startAnswer()

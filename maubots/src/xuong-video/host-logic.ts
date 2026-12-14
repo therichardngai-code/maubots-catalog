@@ -29,3 +29,20 @@ export async function unwrap<T>(answer: Promise<Wire<T>>): Promise<T> {
   if (a.ok) return a.result
   throw Object.assign(new Error(a.message), { code: a.code, ...(a.retryAfterMs ? { retryAfterMs: a.retryAfterMs, data: { retryAfterMs: a.retryAfterMs } } : {}) })
 }
+
+export type Crumb = { name: string; path: string }
+
+/** The breadcrumb of a folder path, root first: `C:\SaaS\video` → `C:` (`C:\`), `SaaS`, `video`; `/home/a` → `/`, `home`, `a`. */
+export function crumbs(folder: string): Crumb[] {
+  const windows = /^[A-Za-z]:[\\/]?/.test(folder) || folder.startsWith('\\\\')
+  const parts = folder.split(/[\\/]+/).filter(Boolean)
+  if (windows && !folder.startsWith('\\\\')) {
+    const out: Crumb[] = [{ name: parts[0] ?? folder, path: `${parts[0]}\\` }]
+    for (let i = 1; i < parts.length; i++) out.push({ name: parts[i]!, path: `${parts[0]}\\${parts.slice(1, i + 1).join('\\')}` })
+    return out
+  }
+  if (windows) return parts.map((name, i) => ({ name, path: `\\\\${parts.slice(0, i + 1).join('\\')}` }))
+  const out: Crumb[] = [{ name: '/', path: '/' }]
+  for (let i = 0; i < parts.length; i++) out.push({ name: parts[i]!, path: `/${parts.slice(0, i + 1).join('/')}` })
+  return out
+}

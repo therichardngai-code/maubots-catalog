@@ -3258,8 +3258,8 @@ var require_utils = __commonJS({
       }
       return ind;
     }
-    function removeDotSegments(path51) {
-      let input = path51;
+    function removeDotSegments(path52) {
+      let input = path52;
       const output = [];
       let nextSlash = -1;
       let len = 0;
@@ -3333,11 +3333,11 @@ var require_utils = __commonJS({
       }
       return output.join("");
     }
-    function removeDotSegmentsRelative(path51) {
-      if (path51 === "" || path51[0] === "/") {
-        return removeDotSegments(path51);
+    function removeDotSegmentsRelative(path52) {
+      if (path52 === "" || path52[0] === "/") {
+        return removeDotSegments(path52);
       }
-      const segments = path51.split("/");
+      const segments = path52.split("/");
       const last = segments.length - 1;
       const output = [];
       let trailingDirectory = false;
@@ -3700,8 +3700,8 @@ var require_schemes = __commonJS({
       }
       if (wsComponent.resourceName) {
         const queryIndex = wsComponent.resourceName.indexOf("?");
-        const path51 = queryIndex === -1 ? wsComponent.resourceName : wsComponent.resourceName.slice(0, queryIndex);
-        wsComponent.path = path51 && path51 !== "/" ? path51 : void 0;
+        const path52 = queryIndex === -1 ? wsComponent.resourceName : wsComponent.resourceName.slice(0, queryIndex);
+        wsComponent.path = path52 && path52 !== "/" ? path52 : void 0;
         wsComponent.query = queryIndex === -1 ? void 0 : wsComponent.resourceName.slice(queryIndex + 1);
         wsComponent.resourceName = void 0;
       }
@@ -7566,17 +7566,17 @@ function launcherText(runtime, script, platform = process.platform, env = {}) {
 function writeLauncher(dir, name, script, options = {}) {
   const platform = options.platform ?? process.platform;
   mkdirSync(dir, { recursive: true });
-  const path51 = join3(dir, `${name}${platform === "win32" ? ".cmd" : ".sh"}`);
+  const path52 = join3(dir, `${name}${platform === "win32" ? ".cmd" : ".sh"}`);
   const text3 = launcherText(orcaAppBinary(options.execPath ?? process.execPath, platform), script, platform, options.env);
   let current = null;
   try {
-    current = readFileSync2(path51, "utf8");
+    current = readFileSync2(path52, "utf8");
   } catch {
     current = null;
   }
-  if (current !== text3) writeFileSync(path51, text3, { mode: 493 });
-  if (platform !== "win32") chmodSync(path51, 493);
-  return path51;
+  if (current !== text3) writeFileSync(path52, text3, { mode: 493 });
+  if (platform !== "win32") chmodSync(path52, 493);
+  return path52;
 }
 function firstExisting(fromDir, candidates, exists) {
   for (const c of candidates) {
@@ -7622,7 +7622,7 @@ function readRuntimeMeta(userDataDir, readFile = (f) => readFileSync3(f, "utf8")
 }
 function callRuntime(meta2, method, params, options = {}) {
   const id = randomUUID();
-  const clean2 = (text3) => meta2.authToken ? text3.split(meta2.authToken).join("***") : text3;
+  const clean3 = (text3) => meta2.authToken ? text3.split(meta2.authToken).join("***") : text3;
   return new Promise((resolve, reject) => {
     const socket = (options.connect ?? ((endpoint) => net.createConnection(endpoint)))(meta2.endpoint);
     let buffer = "";
@@ -7638,7 +7638,7 @@ function callRuntime(meta2, method, params, options = {}) {
     const timer = setTimeout(() => finish2(new OrcaRpcError("runtime.timeout", `Orca kh\xF4ng tr\u1EA3 l\u1EDDi ${method} k\u1ECBp.`)), options.timeoutMs ?? 15e3);
     socket.on("connect", () => socket.write(`${JSON.stringify({ id, authToken: meta2.authToken, method, params })}
 `));
-    socket.on("error", (error2) => finish2(new OrcaRpcError("runtime.unreachable", clean2(`Kh\xF4ng n\u1ED1i \u0111\u01B0\u1EE3c t\u1EDBi Orca: ${error2.message}`))));
+    socket.on("error", (error2) => finish2(new OrcaRpcError("runtime.unreachable", clean3(`Kh\xF4ng n\u1ED1i \u0111\u01B0\u1EE3c t\u1EDBi Orca: ${error2.message}`))));
     socket.on("close", () => finish2(new OrcaRpcError("runtime.closed", "Orca \u0111\xF3ng k\u1EBFt n\u1ED1i tr\u01B0\u1EDBc khi tr\u1EA3 l\u1EDDi.")));
     socket.on("data", (chunk2) => {
       buffer += chunk2.toString("utf8");
@@ -7658,7 +7658,7 @@ function callRuntime(meta2, method, params, options = {}) {
         if (frame.ok === true) return finish2(null, frame.result);
         const error2 = frame.error;
         const message = typeof error2 === "string" ? error2 : typeof error2?.message === "string" ? error2.message : "Orca t\u1EEB ch\u1ED1i.";
-        return finish2(new OrcaRpcError(typeof error2 === "object" && typeof error2?.code === "string" ? error2.code : "runtime.error", clean2(`${method}: ${message}`)));
+        return finish2(new OrcaRpcError(typeof error2 === "object" && typeof error2?.code === "string" ? error2.code : "runtime.error", clean3(`${method}: ${message}`)));
       }
     });
   });
@@ -7926,10 +7926,10 @@ function mergeDefs(...defs) {
 function cloneDef(schema) {
   return mergeDefs(schema._zod.def);
 }
-function getElementAtPath(obj4, path51) {
-  if (!path51)
+function getElementAtPath(obj4, path52) {
+  if (!path52)
     return obj4;
-  return path51.reduce((acc, key) => acc?.[key], obj4);
+  return path52.reduce((acc, key) => acc?.[key], obj4);
 }
 function promiseAllObject(promisesObj) {
   const keys = Object.keys(promisesObj);
@@ -8269,11 +8269,11 @@ function explicitlyAborted(x, startIndex = 0) {
   }
   return false;
 }
-function prefixIssues(path51, issues) {
+function prefixIssues(path52, issues) {
   return issues.map((iss) => {
     var _a3;
     (_a3 = iss).path ?? (_a3.path = []);
-    iss.path.unshift(path51);
+    iss.path.unshift(path52);
     return iss;
   });
 }
@@ -8731,16 +8731,16 @@ function flattenError(error2, mapper = (issue2) => issue2.message) {
 }
 function formatError(error2, mapper = (issue2) => issue2.message) {
   const fieldErrors = { _errors: [] };
-  const processError = (error3, path51 = []) => {
+  const processError = (error3, path52 = []) => {
     for (const issue2 of error3.issues) {
       if (issue2.code === "invalid_union" && issue2.errors.length) {
-        issue2.errors.map((issues) => processError({ issues }, [...path51, ...issue2.path]));
+        issue2.errors.map((issues) => processError({ issues }, [...path52, ...issue2.path]));
       } else if (issue2.code === "invalid_key") {
-        processError({ issues: issue2.issues }, [...path51, ...issue2.path]);
+        processError({ issues: issue2.issues }, [...path52, ...issue2.path]);
       } else if (issue2.code === "invalid_element") {
-        processError({ issues: issue2.issues }, [...path51, ...issue2.path]);
+        processError({ issues: issue2.issues }, [...path52, ...issue2.path]);
       } else {
-        const fullpath = [...path51, ...issue2.path];
+        const fullpath = [...path52, ...issue2.path];
         if (fullpath.length === 0) {
           fieldErrors._errors.push(mapper(issue2));
         } else {
@@ -15595,10 +15595,10 @@ import { join as join5 } from "node:path";
 var PENDING = ".json";
 var CLAIMED = ".sending";
 var RESULT = ".result.json";
-function writeAtomic(path51, data) {
-  const tmp = `${path51}.${process.pid}.tmp`;
+function writeAtomic(path52, data) {
+  const tmp = `${path52}.${process.pid}.tmp`;
   writeFileSync2(tmp, JSON.stringify(data), { mode: 384 });
-  renameSync(tmp, path51);
+  renameSync(tmp, path52);
 }
 function finish(dir, id, results, done) {
   const result = { id, results, finishedAt: Date.now() };
@@ -15615,15 +15615,15 @@ async function drainOutbox(dir, send, options = {}) {
   const done = [];
   const names = readdirSync2(dir).sort();
   for (const name of names) {
-    const path51 = join5(dir, name);
+    const path52 = join5(dir, name);
     let age;
     try {
-      age = now - statSync(path51).mtimeMs;
+      age = now - statSync(path52).mtimeMs;
     } catch {
       continue;
     }
     if (name.endsWith(RESULT)) {
-      if (age > keepMs) rmSync(path51, { force: true });
+      if (age > keepMs) rmSync(path52, { force: true });
       continue;
     }
     if (name.endsWith(CLAIMED)) {
@@ -15637,7 +15637,7 @@ async function drainOutbox(dir, send, options = {}) {
     const id = name.slice(0, -PENDING.length);
     const claimed = join5(dir, `${id}${CLAIMED}`);
     try {
-      renameSync(path51, claimed);
+      renameSync(path52, claimed);
     } catch {
       continue;
     }
@@ -16780,9 +16780,9 @@ var LocalStore = class _LocalStore {
     );
   }
   /** Open (creating if needed) a store at `path` and apply the schema. `:memory:` works for tests. */
-  static open(path51) {
-    if (path51 !== ":memory:") mkdirSync4(dirname(path51), { recursive: true });
-    const db = new DatabaseSync(path51);
+  static open(path52) {
+    if (path52 !== ":memory:") mkdirSync4(dirname(path52), { recursive: true });
+    const db = new DatabaseSync(path52);
     db.exec(SCHEMA_SQL);
     return new _LocalStore(db);
   }
@@ -18092,14 +18092,14 @@ function readOrgSection(text3) {
 }
 function writeOrgSection(text3, body) {
   const eol = eolOf(text3);
-  const clean2 = normalizeEol(body).replace(/\s+$/, "").split("\n").join(eol);
+  const clean3 = normalizeEol(body).replace(/\s+$/, "").split("\n").join(eol);
   const match = orgHeading().exec(text3);
-  if (!match) return `${text3.replace(/\s+$/, "")}${eol}${eol}## ${ORG_SECTION_TITLE}${eol}${eol}${clean2}${eol}`;
+  if (!match) return `${text3.replace(/\s+$/, "")}${eol}${eol}## ${ORG_SECTION_TITLE}${eol}${eol}${clean3}${eol}`;
   const start = match.index + match[0].length;
   const next = /^##\s+(?!#)/mu.exec(text3.slice(start));
   const end = next ? start + next.index : text3.length;
   const tail3 = text3.slice(end);
-  return `${text3.slice(0, start)}${eol}${eol}${clean2}${eol}${tail3 ? `${eol}${tail3}` : ""}`;
+  return `${text3.slice(0, start)}${eol}${eol}${clean3}${eol}${tail3 ? `${eol}${tail3}` : ""}`;
 }
 
 // app/frame/src/install/conflicts.ts
@@ -19336,13 +19336,13 @@ var NhanhClient = class {
     return this.#requests;
   }
   /** One list call. Not tried again: the caller's next run reads the same window. */
-  async #call(path51, body) {
-    if (!LIST_PATHS.has(path51)) throw new NhanhApiError(`nhanh: ${path51} is not a list endpoint`);
+  async #call(path52, body) {
+    if (!LIST_PATHS.has(path52)) throw new NhanhApiError(`nhanh: ${path52} is not a list endpoint`);
     const query = new URLSearchParams({ appId: this.#creds.appId, businessId: this.#creds.businessId });
     this.#requests++;
     let response;
     try {
-      response = await this.#fetch(`${this.#baseUrl}/${path51}?${query}`, {
+      response = await this.#fetch(`${this.#baseUrl}/${path52}?${query}`, {
         method: "POST",
         headers: { Authorization: this.#creds.accessToken, "Content-Type": "application/json" },
         body: JSON.stringify(body),
@@ -19352,44 +19352,44 @@ var NhanhClient = class {
       const reason = error2 instanceof Error && error2.name === "TimeoutError" ? "h\u1EBFt th\u1EDDi gian ch\u1EDD" : "l\u1ED7i m\u1EA1ng";
       throw new NhanhApiError(`Kh\xF4ng k\u1EBFt n\u1ED1i \u0111\u01B0\u1EE3c t\u1EDBi Nhanh (${reason})`);
     }
-    if (response.status < 200 || response.status > 299) throw new NhanhApiError(`HTTP ${response.status} t\u1EA1i ${path51}`, response.status);
+    if (response.status < 200 || response.status > 299) throw new NhanhApiError(`HTTP ${response.status} t\u1EA1i ${path52}`, response.status);
     let data;
     try {
       data = await response.json();
     } catch {
-      throw new NhanhApiError(`Nhanh tr\u1EA3 l\u1EDDi kh\xF4ng ph\u1EA3i JSON t\u1EA1i ${path51}`);
+      throw new NhanhApiError(`Nhanh tr\u1EA3 l\u1EDDi kh\xF4ng ph\u1EA3i JSON t\u1EA1i ${path52}`);
     }
-    if (typeof data !== "object" || data === null || Array.isArray(data)) throw new NhanhApiError(`Nhanh tr\u1EA3 l\u1EDDi kh\xF4ng ph\u1EA3i JSON t\u1EA1i ${path51}`);
+    if (typeof data !== "object" || data === null || Array.isArray(data)) throw new NhanhApiError(`Nhanh tr\u1EA3 l\u1EDDi kh\xF4ng ph\u1EA3i JSON t\u1EA1i ${path52}`);
     const answer = data;
     if (!(answer.code === 1 || answer.code === true)) {
       if (answer.errorCode === "ERR_DATA_404") return { rows: [], next: null };
       const code = typeof answer.errorCode === "string" ? answer.errorCode : null;
       const detail = `${errorText(answer, "errorCode")} ${errorText(answer, "messages", "message")}`.trim();
-      throw new NhanhApiError(`Nhanh b\xE1o l\u1ED7i t\u1EA1i ${path51}${detail ? `: ${detail}` : ""}`, 0, code);
+      throw new NhanhApiError(`Nhanh b\xE1o l\u1ED7i t\u1EA1i ${path52}${detail ? `: ${detail}` : ""}`, 0, code);
     }
     const rows2 = answer.data;
-    if (truthy(rows2) && !Array.isArray(rows2)) throw new NhanhApiError(`Nhanh tr\u1EA3 l\u1EDDi kh\xF4ng ph\u1EA3i danh s\xE1ch t\u1EA1i ${path51}`);
+    if (truthy(rows2) && !Array.isArray(rows2)) throw new NhanhApiError(`Nhanh tr\u1EA3 l\u1EDDi kh\xF4ng ph\u1EA3i danh s\xE1ch t\u1EA1i ${path52}`);
     const paginator = answer.paginator;
     const next = paginator && typeof paginator === "object" ? paginator.next : null;
     return { rows: Array.isArray(rows2) ? rows2 : [], next };
   }
   /** Every page of a list. A list that goes on beyond `maxPages` pages is an error, not a silent cut. */
-  async listAll(path51, filters, maxPages = DEFAULT_MAX_PAGES) {
+  async listAll(path52, filters, maxPages = DEFAULT_MAX_PAGES) {
     const rows2 = [];
     let next = null;
     for (let i = 0; i < maxPages; i++) {
       const paginator = { size: PAGE_SIZE };
       if (truthy(next)) paginator.next = next;
-      const page = await this.#call(path51, { filters, paginator });
+      const page = await this.#call(path52, { filters, paginator });
       rows2.push(...page.rows);
       next = page.next;
       if (!truthy(next)) return rows2;
     }
-    throw new NhanhApiError(`${path51}: v\u01B0\u1EE3t qu\xE1 ${maxPages} trang, ch\u01B0a \u0111\u1ECDc h\u1EBFt`);
+    throw new NhanhApiError(`${path52}: v\u01B0\u1EE3t qu\xE1 ${maxPages} trang, ch\u01B0a \u0111\u1ECDc h\u1EBFt`);
   }
   /** The first records of a list, at most `size`: what a check of the credentials needs. */
-  async first(path51, filters, size) {
-    return (await this.#call(path51, { filters, paginator: { size } })).rows;
+  async first(path52, filters, size) {
+    return (await this.#call(path52, { filters, paginator: { size } })).rows;
   }
 };
 
@@ -19599,9 +19599,9 @@ async function checkOrg(client, nowSec = Math.floor(Date.now() / 1e3)) {
     ["order", PATH_ORDERS, { createdAtFrom: nowSec - ORDER_WINDOW_SEC, createdAtTo: nowSec }]
   ];
   const checks = [];
-  for (const [dataset, path51, filters] of lists) {
+  for (const [dataset, path52, filters] of lists) {
     try {
-      checks.push({ dataset, rows: (await client.first(path51, filters, 5)).length, error: null, auth: false });
+      checks.push({ dataset, rows: (await client.first(path52, filters, 5)).length, error: null, auth: false });
     } catch (error2) {
       checks.push({ dataset, rows: 0, error: error2 instanceof Error ? error2.message : String(error2), auth: isNhanhAuthError(error2) });
     }
@@ -19695,9 +19695,9 @@ var NhanhStore = class _NhanhStore {
     this.db = db;
   }
   /** Opens (creating if needed) the store at `path` and applies the schema. `:memory:` works for tests. */
-  static open(path51) {
-    if (path51 !== ":memory:") mkdirSync9(dirname2(path51), { recursive: true });
-    const db = new DatabaseSync3(path51);
+  static open(path52) {
+    if (path52 !== ":memory:") mkdirSync9(dirname2(path52), { recursive: true });
+    const db = new DatabaseSync3(path52);
     db.exec(NHANH_SCHEMA_SQL);
     return new _NhanhStore(db);
   }
@@ -21486,12 +21486,12 @@ var MarketService = class {
     this.guard(botId);
     const keys = await readMarketSecrets(this.d.secrets, botId);
     if (!keys.lazada) throw new MarketCardError("market.no_app", "L\u01B0u App Key v\xE0 App Secret tr\u01B0\u1EDBc, r\u1ED3i m\u1EDBi n\u1ED1i b\u1EB1ng m\xE3.");
-    const clean2 = code.trim();
-    if (!clean2) throw new MarketCardError("market.code_empty", "D\xE1n m\xE3 t\u1EEB trang MauBots v\xE0o \xF4 r\u1ED3i b\u1EA5m N\u1ED1i.");
+    const clean3 = code.trim();
+    if (!clean3) throw new MarketCardError("market.code_empty", "D\xE1n m\xE3 t\u1EEB trang MauBots v\xE0o \xF4 r\u1ED3i b\u1EA5m N\u1ED1i.");
     const at = this.now();
     try {
       const client = new LazadaClient({ appKey: keys.lazada.appKey, appSecret: keys.lazada.appSecret, botDir: botDir(this.d.paths, botId), pace: this.pace("lazada"), apiBase: this.d.lazadaApiBase, authBase: this.d.lazadaAuthBase, fetch: this.d.fetch, now: this.d.now });
-      const token = await client.exchangeCode(clean2);
+      const token = await client.exchangeCode(clean3);
       await saveLazadaToken(this.d.secrets, botId, { ...token, updatedAt: Math.max(token.updatedAt, at) });
       this.checks.set(`${botId}:lazada`, { shops: [], at, error: null });
     } catch (e) {
@@ -24097,11 +24097,11 @@ function qrMatrix(text3) {
 function qrSvg(text3, { border = 4 } = {}) {
   const m = qrMatrix(text3);
   const side = m.length + border * 2;
-  const path51 = [];
+  const path52 = [];
   m.forEach((row, y) => row.forEach((dark, x) => {
-    if (dark) path51.push(`M${x + border} ${y + border}h1v1h-1z`);
+    if (dark) path52.push(`M${x + border} ${y + border}h1v1h-1z`);
   }));
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${side} ${side}" width="240" height="240" shape-rendering="crispEdges" role="img" aria-label="QR"><rect width="${side}" height="${side}" fill="#fff"/><path d="${path51.join("")}" fill="#000"/></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${side} ${side}" width="240" height="240" shape-rendering="crispEdges" role="img" aria-label="QR"><rect width="${side}" height="${side}" fill="#fff"/><path d="${path52.join("")}" fill="#000"/></svg>`;
 }
 
 // packages/vietqr/src/index.ts
@@ -24745,7 +24745,7 @@ async function ensureNode(input) {
   if (onPath) return { ...onPath, downloaded: false, bytes: 0 };
   const fetchFn = input.fetchFn ?? realFetch;
   const arch = (input.arch ?? process.arch) === "arm64" ? "arm64" : "x64";
-  const os6 = platform === "win32" ? "win" : platform === "darwin" ? "darwin" : "linux";
+  const os7 = platform === "win32" ? "win" : platform === "darwin" ? "darwin" : "linux";
   const ext = platform === "win32" ? "zip" : "tar.gz";
   const base = `${(input.dist ?? "https://nodejs.org/dist").replace(/\/+$/, "")}/${input.line ?? "latest-v22.x"}`;
   let sums;
@@ -24756,9 +24756,9 @@ async function ensureNode(input) {
   } catch (error2) {
     throw new ReleaseError("node_missing", `cannot reach nodejs.org: ${error2 instanceof Error ? error2.message : String(error2)}`);
   }
-  const line = sums.split(/\r?\n/).find((l) => l.trim().endsWith(`${os6}-${arch}.${ext}`));
+  const line = sums.split(/\r?\n/).find((l) => l.trim().endsWith(`${os7}-${arch}.${ext}`));
   const [sum, name] = line?.trim().split(/\s+/) ?? [];
-  if (!sum || !name) throw new ReleaseError("node_missing", `no Node.js build for ${os6}-${arch} in ${input.line ?? "latest-v22.x"}`);
+  if (!sum || !name) throw new ReleaseError("node_missing", `no Node.js build for ${os7}-${arch} in ${input.line ?? "latest-v22.x"}`);
   let archive;
   try {
     const r = await fetchFn(`${base}/${name}`);
@@ -25441,14 +25441,14 @@ var EngineService = class {
 };
 
 // app/frame/src/video/video-setup.ts
-import { existsSync as existsSync36 } from "node:fs";
-import path48 from "node:path";
+import { existsSync as existsSync37 } from "node:fs";
+import path49 from "node:path";
 import { pathToFileURL } from "node:url";
 
 // app/frame/src/video/studio-service.ts
 import { createHash as createHash8 } from "node:crypto";
-import { existsSync as existsSync31, readdirSync as readdirSync19, realpathSync } from "node:fs";
-import path42 from "node:path";
+import { existsSync as existsSync32, readdirSync as readdirSync20, realpathSync } from "node:fs";
+import path43 from "node:path";
 
 // app/frame/src/video/bot-work.ts
 import { readFileSync as readFileSync27, rmSync as rmSync22 } from "node:fs";
@@ -25606,11 +25606,88 @@ var BotWork = class {
   }
 };
 
+// app/frame/src/video/folder-list.ts
+import { existsSync as existsSync31, readdirSync as readdirSync19, statSync as statSync8 } from "node:fs";
+import os4 from "node:os";
+import path42 from "node:path";
+var MAX_FOLDERS = 500;
+var VIDEO_FOLDER = ["MauBots", "Video"];
+var pathOf = (platform) => platform === "win32" ? path42.win32 : path42.posix;
+var SYSTEM = /* @__PURE__ */ new Set(["system volume information", "recovery", "config.msi", "windows.old", "msocache"]);
+var hidden = (name) => name.startsWith(".") || name.startsWith("$") || SYSTEM.has(name.toLowerCase());
+var NEED_FULL_PATH = "Nh\u1EADp \u0111\u01B0\u1EDDng d\u1EABn \u0111\u1EA7y \u0111\u1EE7 c\u1EE7a th\u01B0 m\u1EE5c, v\xED d\u1EE5 C:\\SaaS\\video ho\u1EB7c /home/ten/video.";
+function cleanFolderPath(input, env = {}) {
+  return clean2(input, env.platform ?? process.platform, env.home ?? os4.homedir());
+}
+function clean2(input, platform, home) {
+  let text3 = input.trim().replace(/^(["'])(.*)\1$/, "$2").trim();
+  const p = pathOf(platform);
+  if (text3 === "~") text3 = home;
+  else if (text3.startsWith("~/") || text3.startsWith("~\\")) text3 = p.join(home, text3.slice(2));
+  return text3;
+}
+function readMessage(error2) {
+  const code = error2?.code;
+  if (code === "ENOENT") return "Kh\xF4ng t\xECm th\u1EA5y th\u01B0 m\u1EE5c n\xE0y.";
+  if (code === "ENOTDIR") return "\u0110\xE2y kh\xF4ng ph\u1EA3i th\u01B0 m\u1EE5c.";
+  if (code === "EACCES" || code === "EPERM") return "Kh\xF4ng c\xF3 quy\u1EC1n truy c\u1EADp th\u01B0 m\u1EE5c n\xE0y.";
+  return `Kh\xF4ng \u0111\u1ECDc \u0111\u01B0\u1EE3c th\u01B0 m\u1EE5c n\xE0y: ${error2 instanceof Error ? error2.message : String(error2)}`;
+}
+function listFolders(input, opts = {}) {
+  const platform = opts.platform ?? process.platform;
+  const p = pathOf(platform);
+  const text3 = clean2(input, platform, opts.home ?? os4.homedir());
+  if (!text3 || !p.isAbsolute(text3)) return { path: text3, parent: null, entries: [], truncated: false, error: NEED_FULL_PATH };
+  const dir = p.resolve(text3);
+  const up = p.dirname(dir);
+  const base = { path: dir, parent: up === dir ? null : up };
+  try {
+    if (!statSync8(dir).isDirectory()) return { ...base, entries: [], truncated: false, error: "\u0110\xE2y kh\xF4ng ph\u1EA3i th\u01B0 m\u1EE5c." };
+    const read = opts.read ?? ((d) => readdirSync19(d, { withFileTypes: true }));
+    const folders = [];
+    for (const entry of read(dir)) {
+      if (hidden(entry.name)) continue;
+      const full = p.join(dir, entry.name);
+      let folder = entry.isDirectory();
+      if (!folder && entry.isSymbolicLink()) {
+        try {
+          folder = statSync8(full).isDirectory();
+        } catch {
+        }
+      }
+      if (folder) folders.push({ name: entry.name, path: full });
+    }
+    folders.sort((a, b) => a.name.localeCompare(b.name, "vi", { sensitivity: "base" }) || a.name.localeCompare(b.name));
+    const max = opts.max ?? MAX_FOLDERS;
+    return { ...base, entries: folders.slice(0, max), truncated: folders.length > max };
+  } catch (error2) {
+    return { ...base, entries: [], truncated: false, error: readMessage(error2) };
+  }
+}
+function startPoints(opts = {}) {
+  const platform = opts.platform ?? process.platform;
+  const home = opts.home ?? os4.homedir();
+  const exists = opts.exists ?? existsSync31;
+  const p = pathOf(platform);
+  const points = [
+    { name: "Video MauBots", path: p.join(home, ...VIDEO_FOLDER) },
+    { name: "Th\u01B0 m\u1EE5c ch\xEDnh", path: home }
+  ];
+  if (platform === "win32") for (const letter of "CDEFGHIJKLMNOPQRSTUVWXYZ") points.push({ name: `${letter}:`, path: `${letter}:\\` });
+  return points.filter((point) => exists(point.path));
+}
+function chooserListing(dir, opts = {}) {
+  const starts = startPoints(opts);
+  const first = starts[0]?.name === "Video MauBots" ? starts[0].path : opts.home ?? os4.homedir();
+  return { starts, ...listFolders(dir === void 0 || dir.trim() === "" ? first : dir, opts) };
+}
+
 // app/frame/src/video/studio-service.ts
 var WAKE_AGENTS = ["claude", "antigravity", "qwen-code", "codebuddy", "grok"];
 var woken = (agent) => WAKE_AGENTS.includes(agent.trim().toLowerCase());
 var BAD_STATES = /* @__PURE__ */ new Set(["mismatch", "cli_missing", "refused", "exited"]);
 var SEND = /^\/api\/projects\/([^/?]+)\/send$/;
+var PICK_FOLDER = /^\/api\/pick-folder(\?.*)?$/;
 var projectIdOf = (dir) => {
   let real = dir;
   try {
@@ -25643,10 +25720,10 @@ var StudioService = class {
   /** The project folder with this Studio id, found among the bots' project folders. */
   resolveProject(id) {
     for (const root of this.d.roots()) {
-      if (!existsSync31(root.dir)) continue;
-      for (const entry of readdirSync19(root.dir, { withFileTypes: true })) {
+      if (!existsSync32(root.dir)) continue;
+      for (const entry of readdirSync20(root.dir, { withFileTypes: true })) {
         if (!entry.isDirectory() || entry.name.startsWith(".")) continue;
-        const dir = path42.join(root.dir, entry.name);
+        const dir = path43.join(root.dir, entry.name);
         if (projectIdOf(dir) === id) return { dir, botId: root.botId };
       }
     }
@@ -25694,9 +25771,54 @@ var StudioService = class {
     }
   }
   async api(method, route, body) {
+    if (method.toUpperCase() === "POST" && PICK_FOLDER.test(route)) return this.pickFolder();
     const send = method.toUpperCase() === "POST" ? SEND.exec(route) : null;
     if (send) return this.send(send[1], route, body);
     return this.run((relay) => relay.api(method, route, body));
+  }
+  /**
+   * "Open folder…": the customer chooses the project folder inside MauBots, never in an operating system dialog (reelcrew's own would
+   * show Windows' "Browse For Folder" tree). The relay is not asked: the page gets `{ picking: true }` as from reelcrew and its own
+   * chooser opens (`studio.pickFolder`); the choice ends in a `picked` event (`chooseFolder`, `cancelPick`).
+   */
+  pickFolder() {
+    this.touched = this.now();
+    this.d.post("studio.pickFolder", {});
+    return { ok: true, result: { status: 200, body: { picking: true } } };
+  }
+  picked(data) {
+    this.d.post("studio.event", { project: null, event: "picked", data });
+  }
+  /** What the chooser lists: one folder's subfolders (the video folder, or the home folder, when none is given) and the start points. */
+  folders(dir) {
+    this.touched = this.now();
+    return { ok: true, result: chooserListing(dir) };
+  }
+  /** The customer chose this folder: it is added through reelcrew's `POST /api/projects`, and the page gets `picked` as from reelcrew. */
+  async chooseFolder(dir) {
+    const text3 = cleanFolderPath(dir);
+    if (!text3) {
+      this.picked({ error: { code: "folder.empty", message: "Ch\u01B0a c\xF3 th\u01B0 m\u1EE5c n\xE0o \u0111\u01B0\u1EE3c ch\u1ECDn." } });
+      return { ok: true, result: { ok: true } };
+    }
+    if (!path43.isAbsolute(text3) && !path43.win32.isAbsolute(text3)) {
+      this.picked({ error: { code: "folder.not_absolute", message: NEED_FULL_PATH } });
+      return { ok: true, result: { ok: true } };
+    }
+    const added = await this.run((relay) => relay.api("POST", "/api/projects", { path: text3 }));
+    if (!added.ok) {
+      this.picked({ error: { code: added.code, message: added.message } });
+    } else {
+      const { status, body } = added.result;
+      const reply = body ?? {};
+      if (status >= 200 && status < 300 && reply.project) this.picked({ project: reply.project });
+      else this.picked({ error: { code: typeof reply.error?.code === "string" ? reply.error.code : "studio.embed_error", message: typeof reply.error?.message === "string" ? reply.error.message : `reelcrew answered ${status}.` } });
+    }
+    return { ok: true, result: { ok: true } };
+  }
+  /** The customer closed the chooser. */
+  cancelPick() {
+    this.picked({ cancelled: true });
   }
   /** A send: the job files first, then reelcrew's own route, then (for a bot that is not woken) the comments into its chat. */
   async send(id, route, body) {
@@ -25727,8 +25849,8 @@ var StudioService = class {
     const text3 = got.body?.text;
     return got.status >= 200 && got.status < 300 && typeof text3 === "string" ? text3 : "";
   }
-  media(path51, from, length) {
-    return this.run((relay) => relay.media(path51, from, length));
+  media(path52, from, length) {
+    return this.run((relay) => relay.media(path52, from, length));
   }
   videoOpen(params) {
     return this.run(async (relay) => {
@@ -25793,14 +25915,14 @@ var StudioService = class {
 };
 
 // app/frame/src/video/video-service.ts
-import { existsSync as existsSync35, mkdirSync as mkdirSync26, readdirSync as readdirSync21, renameSync as renameSync15, rmSync as rmSync25, statSync as statSync10, watch, writeFileSync as writeFileSync20 } from "node:fs";
-import os4 from "node:os";
-import path47 from "node:path";
+import { existsSync as existsSync36, mkdirSync as mkdirSync26, readdirSync as readdirSync22, renameSync as renameSync15, rmSync as rmSync25, statSync as statSync11, watch, writeFileSync as writeFileSync20 } from "node:fs";
+import os5 from "node:os";
+import path48 from "node:path";
 
 // app/frame/src/video/job-edits.ts
 import { randomUUID as randomUUID5 } from "node:crypto";
-import { existsSync as existsSync32, readFileSync as readFileSync28, statSync as statSync8 } from "node:fs";
-import path43 from "node:path";
+import { existsSync as existsSync33, readFileSync as readFileSync28, statSync as statSync9 } from "node:fs";
+import path44 from "node:path";
 
 // app/frame/src/video/job-model.ts
 var EVENT = /^\(.*\)$/;
@@ -25895,30 +26017,30 @@ function buildBlocks(job, words, cuts) {
   const end = Math.max(total, ...blocks.map((b) => b.end));
   return { blocks, duration: end };
 }
-function pathTokens(path51) {
+function pathTokens(path52) {
   const out = [];
-  for (const part of path51.split(".")) {
+  for (const part of path52.split(".")) {
     const m = /^([^[\]]+)((?:\[\d+\])*)$/.exec(part);
-    if (!m) throw new Error(`path ${path51}`);
+    if (!m) throw new Error(`path ${path52}`);
     out.push(m[1]);
     for (const idx of m[2].matchAll(/\[(\d+)\]/g)) out.push(Number(idx[1]));
   }
   return out;
 }
-function getAt(root, path51) {
+function getAt(root, path52) {
   let node2 = root;
-  for (const t of pathTokens(path51)) {
+  for (const t of pathTokens(path52)) {
     if (node2 === null || node2 === void 0 || typeof node2 !== "object") return void 0;
     node2 = node2[t];
   }
   return node2;
 }
-function setAt(root, path51, value) {
-  const tokens2 = pathTokens(path51);
+function setAt(root, path52, value) {
+  const tokens2 = pathTokens(path52);
   let node2 = root;
   for (const t of tokens2.slice(0, -1)) {
     node2 = node2?.[t];
-    if (node2 === null || typeof node2 !== "object") throw new Error(`${path51} is not in the file`);
+    if (node2 === null || typeof node2 !== "object") throw new Error(`${path52} is not in the file`);
   }
   const last = tokens2[tokens2.length - 1];
   if (value === void 0) delete node2[last];
@@ -25939,7 +26061,7 @@ var EditError = class extends Error {
     this.code = code;
   }
 };
-var WORDS_FILE = path43.join("transcript", "source.words.json");
+var WORDS_FILE = path44.join("transcript", "source.words.json");
 var IMAGE = /\.(jpe?g|png|webp|heic|heif)$/i;
 function styleOf(text3) {
   const newline = text3.endsWith("\n");
@@ -25960,11 +26082,11 @@ var JobEditor = class {
   }
   file(name, which) {
     if (!JOB_NAME.test(name)) throw new EditError("invalid", `T\xEAn b\u1EA3n d\u1EF1ng "${name}" kh\xF4ng h\u1EE3p l\u1EC7.`);
-    return which === "job" ? jobPath(this.project, name) : path43.join(this.project, WORDS_FILE);
+    return which === "job" ? jobPath(this.project, name) : path44.join(this.project, WORDS_FILE);
   }
   read(name, which) {
     const file2 = this.file(name, which);
-    if (!existsSync32(file2)) throw new EditError("missing", which === "job" ? "B\u1EA3n d\u1EF1ng n\xE0y kh\xF4ng c\xF2n file job: ch\u1EC9 c\xF2n MP4." : "D\u1EF1 \xE1n n\xE0y ch\u01B0a c\xF3 transcript/source.words.json.");
+    if (!existsSync33(file2)) throw new EditError("missing", which === "job" ? "B\u1EA3n d\u1EF1ng n\xE0y kh\xF4ng c\xF2n file job: ch\u1EC9 c\xF2n MP4." : "D\u1EF1 \xE1n n\xE0y ch\u01B0a c\xF3 transcript/source.words.json.");
     const text3 = readFileSync28(file2, "utf8");
     return { text: text3, sha: sha256(text3), value: JSON.parse(text3), style: styleOf(text3) };
   }
@@ -26014,8 +26136,8 @@ var JobEditor = class {
         const cue = arr2("broll")[op.index];
         need(Boolean(cue) && typeof cue.photo === "string", `\u1EA2nh ${op.index + 1} kh\xF4ng ph\u1EA3i \u1EA3nh (l\xE0 clip): ch\u1EC9 \u0111\u1ED5i \u0111\u01B0\u1EE3c \u1EA3nh.`);
         const rel = op.photo.split("\\").join("/");
-        need(!path43.isAbsolute(rel) && !rel.split("/").includes("..") && IMAGE.test(rel), "\u1EA2nh ph\u1EA3i l\xE0 file \u1EA3nh trong th\u01B0 m\u1EE5c d\u1EF1 \xE1n.");
-        need(existsSync32(path43.join(this.project, rel)) && statSync8(path43.join(this.project, rel)).isFile(), `Kh\xF4ng th\u1EA5y \u1EA3nh ${rel} trong d\u1EF1 \xE1n.`);
+        need(!path44.isAbsolute(rel) && !rel.split("/").includes("..") && IMAGE.test(rel), "\u1EA2nh ph\u1EA3i l\xE0 file \u1EA3nh trong th\u01B0 m\u1EE5c d\u1EF1 \xE1n.");
+        need(existsSync33(path44.join(this.project, rel)) && statSync9(path44.join(this.project, rel)).isFile(), `Kh\xF4ng th\u1EA5y \u1EA3nh ${rel} trong d\u1EF1 \xE1n.`);
         const p = `broll[${op.index}].photo`;
         return { file: "job", path: p, before: cue.photo, after: rel, label: `\u1EA2nh ${op.index + 1}: \u0111\u1ED5i \u1EA3nh`, extra: {}, apply: (r) => setAt(r, p, rel) };
       }
@@ -26027,9 +26149,9 @@ var JobEditor = class {
         return { file: "job", path: p, before: layer[op.index], after: null, label: `${name}: \u1EA9n l\u1EDBp`, extra: { layer: op.layer, index: op.index }, apply: (r) => r[op.layer].splice(op.index, 1) };
       }
       case "show": {
-        const hidden = readEdits(this.project).entries.find((e) => e.id === op.of && e.kind === "hide");
-        need(Boolean(hidden), "Kh\xF4ng t\xECm th\u1EA5y l\u1EDBp \u0111\xE3 \u1EA9n.");
-        const h = hidden;
+        const hidden2 = readEdits(this.project).entries.find((e) => e.id === op.of && e.kind === "hide");
+        need(Boolean(hidden2), "Kh\xF4ng t\xECm th\u1EA5y l\u1EDBp \u0111\xE3 \u1EA9n.");
+        const h = hidden2;
         const layer = h.layer;
         const at = Math.min(h.index ?? 0, arr2(layer).length);
         const p = `${layer}[${at}]`;
@@ -26052,8 +26174,8 @@ var JobEditor = class {
   apply(name, loadedSha, op) {
     this.guard();
     const job = this.read(name, "job");
-    const wordsFile = path43.join(this.project, WORDS_FILE);
-    const words = op.kind === "caption-word" && existsSync32(wordsFile) ? this.read(name, "words") : null;
+    const wordsFile = path44.join(this.project, WORDS_FILE);
+    const words = op.kind === "caption-word" && existsSync33(wordsFile) ? this.read(name, "words") : null;
     const plan = this.plan(op, job.value, words?.value ?? null);
     const target = plan.file === "words" ? words : job;
     if (!target) throw new EditError("missing", "Kh\xF4ng c\xF3 file \u0111\u1EC3 s\u1EEDa.");
@@ -26138,17 +26260,17 @@ var JobEditor = class {
 };
 
 // app/frame/src/video/preview.ts
-import { existsSync as existsSync33, readFileSync as readFileSync29, renameSync as renameSync14, rmSync as rmSync23 } from "node:fs";
-import path45 from "node:path";
+import { existsSync as existsSync34, readFileSync as readFileSync29, renameSync as renameSync14, rmSync as rmSync23 } from "node:fs";
+import path46 from "node:path";
 
 // app/frame/src/video/engine-run.ts
-import path44 from "node:path";
+import path45 from "node:path";
 function errorLine(result) {
   const last = (text3) => text3.split(/\r?\n/).map((l) => l.trim()).filter(Boolean).at(-1);
   return (last(result.stderr) ?? last(result.stdout) ?? "l\u1EC7nh d\u1EEBng m\xE0 kh\xF4ng n\xF3i l\xFD do").slice(0, 300);
 }
 function runScript(e, project, script, args, timeoutMs = 30 * 6e4) {
-  return e.run(e.command, ["python", path44.join(e.scripts, script), ...args], { env: e.env, cwd: project, timeoutMs });
+  return e.run(e.command, ["python", path45.join(e.scripts, script), ...args], { env: e.env, cwd: project, timeoutMs });
 }
 function runEngine(e, project, args, timeoutMs = 30 * 6e4) {
   return e.run(e.command, args, { env: e.env, cwd: project, timeoutMs });
@@ -26159,7 +26281,7 @@ var PreviewError = class extends Error {
 };
 var baseName = (name) => `${name}-base`;
 var baseFile = (name) => `renders/${baseName(name)}.mp4`;
-var markerPath = (project, name) => path45.join(project, "review", `base-${name}.json`);
+var markerPath = (project, name) => path46.join(project, "review", `base-${name}.json`);
 function baseJob(job, name) {
   const { cards: _cards, broll: _broll, music: _music, bubble: _bubble, title: _title, card_on_paper: _paper, outro: _outro, ...rest } = job;
   return { ...rest, name: baseName(name), captions: { ...job.captions ?? {}, mode: "none" }, cards: [], broll: [] };
@@ -26194,20 +26316,20 @@ var Preview = class {
     if (!e) throw new PreviewError("Engine l\xE0m video ch\u01B0a s\u1EB5n s\xE0ng.");
     const text3 = readFileSync29(jobPath(this.project, name), "utf8");
     const job = JSON.parse(text3);
-    const cuts = path45.join(this.project, typeof job.cuts === "string" ? job.cuts : `data/cuts-${name}.json`);
-    const revision = sha256(JSON.stringify(baseJob(job, name)) + (existsSync33(cuts) ? sha256(readFileSync29(cuts)) : ""));
+    const cuts = path46.join(this.project, typeof job.cuts === "string" ? job.cuts : `data/cuts-${name}.json`);
+    const revision = sha256(JSON.stringify(baseJob(job, name)) + (existsSync34(cuts) ? sha256(readFileSync29(cuts)) : ""));
     const file2 = baseFile(name);
     const done = readJson(markerPath(this.project, name));
-    if (done?.revision === revision && existsSync33(path45.join(this.project, file2))) return { file: file2, rendered: false };
-    const jobFile = path45.join(this.project, "jobs", `${baseName(name)}.json`);
+    if (done?.revision === revision && existsSync34(path46.join(this.project, file2))) return { file: file2, rendered: false };
+    const jobFile = path46.join(this.project, "jobs", `${baseName(name)}.json`);
     writeAtomic3(jobFile, `${JSON.stringify(baseJob(job, name), null, 1)}
 `);
     const result = await runScript(e, this.project, "fastcut-render.py", [".", "--job", `jobs/${baseName(name)}.json`, "--draft"]);
     if (result.code !== 0) throw new PreviewError(`Kh\xF4ng d\u1EF1ng \u0111\u01B0\u1EE3c b\u1EA3n xem tr\u01B0\u1EDBc: ${errorLine(result)}`);
-    const drafted = path45.join(this.project, "renders", `${baseName(name)}-draft.mp4`);
-    if (!existsSync33(drafted)) throw new PreviewError("B\u1EA3n d\u1EF1ng nh\xE1p kh\xF4ng t\u1EA1o ra file.");
-    rmSync23(path45.join(this.project, file2), { force: true });
-    renameSync14(drafted, path45.join(this.project, file2));
+    const drafted = path46.join(this.project, "renders", `${baseName(name)}-draft.mp4`);
+    if (!existsSync34(drafted)) throw new PreviewError("B\u1EA3n d\u1EF1ng nh\xE1p kh\xF4ng t\u1EA1o ra file.");
+    rmSync23(path46.join(this.project, file2), { force: true });
+    renameSync14(drafted, path46.join(this.project, file2));
     writeAtomic3(markerPath(this.project, name), `${JSON.stringify({ revision, at: (/* @__PURE__ */ new Date()).toISOString() })}
 `);
     return { file: file2, rendered: true };
@@ -26223,19 +26345,19 @@ var Preview = class {
 };
 
 // app/frame/src/video/export.ts
-import { existsSync as existsSync34, readFileSync as readFileSync30, readdirSync as readdirSync20, rmSync as rmSync24, statSync as statSync9, mkdirSync as mkdirSync25 } from "node:fs";
-import path46 from "node:path";
+import { existsSync as existsSync35, readFileSync as readFileSync30, readdirSync as readdirSync21, rmSync as rmSync24, statSync as statSync10, mkdirSync as mkdirSync25 } from "node:fs";
+import path47 from "node:path";
 var STEP_LABELS2 = { render: "D\u1EF1ng l\u1EA1i h\xECnh v\xE0 ti\u1EBFng", check: "Ki\u1EC3m h\xECnh v\xE0 ti\u1EBFng", deliver: "Chu\u1EA9n \xE2m l\u01B0\u1EE3ng \u221214 LUFS" };
 var SIZES = { "9:16": "1080x1920", "1:1": "1080x1080", "4:5": "1080x1350", "16:9": "1920x1080" };
 var sizeOf = (aspect) => SIZES[String(aspect)] ?? null;
 function listExports(project, name) {
-  const dir = path46.join(project, "exports");
-  if (!existsSync34(dir)) return [];
+  const dir = path47.join(project, "exports");
+  if (!existsSync35(dir)) return [];
   const re = new RegExp(`^${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}-v(\\d+)\\.mp4$`);
-  return readdirSync20(dir).flatMap((f) => {
+  return readdirSync21(dir).flatMap((f) => {
     const m = re.exec(f);
     if (!m) return [];
-    const s = statSync9(path46.join(dir, f));
+    const s = statSync10(path47.join(dir, f));
     return [{ file: `exports/${f}`, version: Number(m[1]), bytes: s.size, at: new Date(s.mtimeMs).toISOString() }];
   }).sort((a, b) => b.version - a.version);
 }
@@ -26266,16 +26388,16 @@ async function exportJob(project, name, engine, onStep = () => {
   if (seen.code !== 0) return fail("check", errorLine(seen));
   set("check", "done");
   set("deliver", "running");
-  const exportsDir = path46.join(project, "exports");
+  const exportsDir = path47.join(project, "exports");
   mkdirSync25(exportsDir, { recursive: true });
   const version2 = Math.max(0, ...listExports(project, name).map((e) => e.version)) + 1;
   const out = `exports/${name}-v${version2}.mp4`;
   const delivered = await runEngine(engine, project, ["deliver", render3, "--out", out, "--lufs", "-14", "--check", "--json", ...size ? ["--size", size] : []], 30 * 6e4);
   if (delivered.code !== 0) {
-    rmSync24(path46.join(project, out), { force: true });
+    rmSync24(path47.join(project, out), { force: true });
     return fail("deliver", errorLine(delivered));
   }
-  if (!existsSync34(path46.join(project, out))) {
+  if (!existsSync35(path47.join(project, out))) {
     return fail("deliver", "B\u01B0\u1EDBc chu\u1EA9n \xE2m l\u01B0\u1EE3ng kh\xF4ng t\u1EA1o ra file.");
   }
   set("deliver", "done");
@@ -26287,9 +26409,9 @@ async function exportJob(project, name, engine, onStep = () => {
 var PENDING3 = ".json";
 var CLAIMED3 = ".opening";
 var RESULT3 = ".result.json";
-var expandHome = (value, home = os4.homedir()) => value === "~" ? home : value.startsWith("~/") || value.startsWith("~\\") ? path47.join(home, value.slice(2)) : value;
+var expandHome = (value, home = os5.homedir()) => value === "~" ? home : value.startsWith("~/") || value.startsWith("~\\") ? path48.join(home, value.slice(2)) : value;
 var isRender = (file2) => /\.mp4$/i.test(file2) && !/-(base|draft)\.mp4$/i.test(file2);
-var stem = (file2) => path47.basename(file2).replace(/\.mp4$/i, "");
+var stem = (file2) => path48.basename(file2).replace(/\.mp4$/i, "");
 var PHOTO = /\.(jpe?g|png|webp|heic|heif)$/i;
 var VideoService = class {
   d;
@@ -26310,15 +26432,15 @@ var VideoService = class {
     const found = cur ? this.d.studio.resolveProject(cur.project) : null;
     if (!cur || !found) return { project: null, name: null, botId: null, dir: null, video: null, renders: [], botWorking: false };
     this.watch(found.dir, cur.project);
-    return { project: cur.project, name: path47.basename(found.dir), botId: found.botId, dir: found.dir, video: cur.path, renders: this.renders(found.dir), botWorking: isBotWorking(found.dir) };
+    return { project: cur.project, name: path48.basename(found.dir), botId: found.botId, dir: found.dir, video: cur.path, renders: this.renders(found.dir), botWorking: isBotWorking(found.dir) };
   }
   /** The renders of a project; one with its job file is "Sửa được", one with only its MP4 is "Chỉ còn MP4". */
   renders(dir) {
-    const root = path47.join(dir, "renders");
-    if (!existsSync35(root)) return [];
-    return readdirSync21(root).filter(isRender).sort().map((f) => {
+    const root = path48.join(dir, "renders");
+    if (!existsSync36(root)) return [];
+    return readdirSync22(root).filter(isRender).sort().map((f) => {
       const name = stem(f);
-      const editable = JOB_NAME.test(name) && existsSync35(jobPath(dir, name));
+      const editable = JOB_NAME.test(name) && existsSync36(jobPath(dir, name));
       return { path: `renders/${f}`, name, editable, reason: editable ? null : "Ch\u1EC9 c\xF2n MP4: kh\xF4ng c\xF2n file job \u0111\u1EC3 s\u1EEDa. D\xF9ng Duy\u1EC7t video \u0111\u1EC3 ghim b\xECnh lu\u1EADn.", exports: listExports(dir, name) };
     });
   }
@@ -26333,16 +26455,16 @@ var VideoService = class {
     const { dir } = this.project(id);
     const editor = new JobEditor(dir);
     const { job, sha256: sha2562 } = editor.load(name);
-    const wordsFile = readJson(path47.join(dir, "transcript", "source.words.json"));
-    const cutsFile = readJson(path47.join(dir, typeof job.cuts === "string" ? job.cuts : `data/cuts-${name}.json`));
+    const wordsFile = readJson(path48.join(dir, "transcript", "source.words.json"));
+    const cutsFile = readJson(path48.join(dir, typeof job.cuts === "string" ? job.cuts : `data/cuts-${name}.json`));
     const cuts = cutsFile && Array.isArray(cutsFile.keep) && cutsFile.fps ? cutsFile : null;
     const words = wordsFile && cuts ? outputWords(sourceWords(wordsFile), cuts) : [];
     const { blocks, duration: duration3 } = buildBlocks(job, words, cuts);
     const history = editor.history(name);
     const used = new Set((job.broll ?? []).flatMap((c) => typeof c.photo === "string" ? [c.photo] : []));
-    const photoDir = path47.join(dir, "photos");
-    const folder = existsSync35(photoDir) ? readdirSync21(photoDir).filter((f) => PHOTO.test(f)).sort().map((f) => `photos/${f}`) : [];
-    const base = existsSync35(path47.join(dir, baseFile(name))) ? baseFile(name) : null;
+    const photoDir = path48.join(dir, "photos");
+    const folder = existsSync36(photoDir) ? readdirSync22(photoDir).filter((f) => PHOTO.test(f)).sort().map((f) => `photos/${f}`) : [];
+    const base = existsSync36(path48.join(dir, baseFile(name))) ? baseFile(name) : null;
     return {
       project: id,
       name,
@@ -26390,7 +26512,7 @@ var VideoService = class {
     const key = this.key(id, name);
     let held = this.previews.get(key);
     if (!held) {
-      held = { preview: new Preview(dir, () => this.d.engine(botId)), state: { status: "ready", base: existsSync35(path47.join(dir, baseFile(name))) ? baseFile(name) : null, cards: [], error: null } };
+      held = { preview: new Preview(dir, () => this.d.engine(botId)), state: { status: "ready", base: existsSync36(path48.join(dir, baseFile(name))) ? baseFile(name) : null, cards: [], error: null } };
       this.previews.set(key, held);
     } else if (held.state.status === "running" && !again) return held.state;
     const entry = held;
@@ -26448,7 +26570,7 @@ var VideoService = class {
   // ---------------------------------------------------------------- what the bot asks
   /** The folder `video_studio_open` writes into, for a bot. */
   openDir(botId) {
-    return path47.join(this.d.botDir(botId), "studio-open");
+    return path48.join(this.d.botDir(botId), "studio-open");
   }
   /** Handles every pending request of every bot once, oldest first. */
   async drainOpen() {
@@ -26457,12 +26579,12 @@ var VideoService = class {
     try {
       for (const root of this.d.roots()) {
         const dir = this.openDir(root.botId);
-        if (!existsSync35(dir)) continue;
-        for (const file2 of readdirSync21(dir).sort()) {
-          const full = path47.join(dir, file2);
+        if (!existsSync36(dir)) continue;
+        for (const file2 of readdirSync22(dir).sort()) {
+          const full = path48.join(dir, file2);
           let age = 0;
           try {
-            age = (this.d.now?.() ?? Date.now()) - statSync10(full).mtimeMs;
+            age = (this.d.now?.() ?? Date.now()) - statSync11(full).mtimeMs;
           } catch {
             continue;
           }
@@ -26472,14 +26594,14 @@ var VideoService = class {
           }
           if (file2.endsWith(CLAIMED3) || !file2.endsWith(PENDING3)) continue;
           const id = file2.slice(0, -PENDING3.length);
-          const claimed = path47.join(dir, `${id}${CLAIMED3}`);
+          const claimed = path48.join(dir, `${id}${CLAIMED3}`);
           try {
             renameSync15(full, claimed);
           } catch {
             continue;
           }
           const result = age > 5 * 6e4 ? { ok: false, error: "Y\xEAu c\u1EA7u \u0111\xE3 qu\xE1 h\u1EA1n (khung t\u1EAFt khi bot g\u1EEDi)." } : await this.open(root, readJson(claimed));
-          writeFileSync20(path47.join(dir, `${id}${RESULT3}`), JSON.stringify(result));
+          writeFileSync20(path48.join(dir, `${id}${RESULT3}`), JSON.stringify(result));
           rmSync25(claimed, { force: true });
         }
       }
@@ -26494,12 +26616,12 @@ var VideoService = class {
     if (!request || typeof request.project !== "string") return { ok: false, error: 'Y\xEAu c\u1EA7u kh\xF4ng \u0111\u1ECDc \u0111\u01B0\u1EE3c: c\u1EA7n { "project": "<\u0111\u01B0\u1EDDng d\u1EABn d\u1EF1 \xE1n>" }.' };
     let dir;
     try {
-      dir = path47.resolve(request.project);
+      dir = path48.resolve(request.project);
     } catch {
       return { ok: false, error: "\u0110\u01B0\u1EDDng d\u1EABn d\u1EF1 \xE1n kh\xF4ng h\u1EE3p l\u1EC7." };
     }
-    const rel = path47.relative(root.dir, dir);
-    if (!rel || rel.startsWith("..") || path47.isAbsolute(rel) || !existsSync35(dir)) return { ok: false, error: `D\u1EF1 \xE1n ph\u1EA3i n\u1EB1m trong th\u01B0 m\u1EE5c d\u1EF1 \xE1n c\u1EE7a bot (${root.dir}).` };
+    const rel = path48.relative(root.dir, dir);
+    if (!rel || rel.startsWith("..") || path48.isAbsolute(rel) || !existsSync36(dir)) return { ok: false, error: `D\u1EF1 \xE1n ph\u1EA3i n\u1EB1m trong th\u01B0 m\u1EE5c d\u1EF1 \xE1n c\u1EE7a bot (${root.dir}).` };
     const video = typeof request.video === "string" && !request.video.includes("..") ? request.video : void 0;
     const shown = await this.d.studio.show({ dir, project: projectIdOf(dir), ...video ? { video } : {}, ...typeof request.at === "number" ? { at: request.at } : {} });
     return shown.ok ? { ok: true, id: shown.result.id } : { ok: false, error: shown.message };
@@ -26524,8 +26646,8 @@ var VideoService = class {
       this.timer.unref?.();
     };
     for (const sub of ["review", "jobs", "renders"]) {
-      const folder = path47.join(dir, sub);
-      if (!existsSync35(folder)) mkdirSync26(folder, { recursive: true });
+      const folder = path48.join(dir, sub);
+      if (!existsSync36(folder)) mkdirSync26(folder, { recursive: true });
       try {
         this.watcher.push(watch(folder, { persistent: false }, (_event, file2) => {
           if (sub === "review" && !/^(edits|maubots-state|comments)/.test(String(file2))) return;
@@ -26553,14 +26675,14 @@ var VideoService = class {
 // app/frame/src/video/video-setup.ts
 var DEFAULT_PROJECTS_DIR = "~/MauBots/Video";
 var TEMPLATE = "tro-ly-edit-video";
-var SCRIPTS = path48.join("skills", "tro-ly-edit-video", "engine", "recording");
+var SCRIPTS = path49.join("skills", "tro-ly-edit-video", "engine", "recording");
 function bundleChannel(pluginDir, editionChannel) {
-  return existsSync36(path48.join(pluginDir, "studio-embed", editionChannel, "studio-host.mjs")) ? editionChannel : "beta";
+  return existsSync37(path49.join(pluginDir, "studio-embed", editionChannel, "studio-host.mjs")) ? editionChannel : "beta";
 }
 function projectsRoots(d) {
   return d.bots().filter((b) => b.template === TEMPLATE).map((b) => {
     const set = b.settings.projectsDir;
-    return { botId: b.orcaBotId, dir: path48.resolve(expandHome(typeof set === "string" && set.trim() ? set.trim() : DEFAULT_PROJECTS_DIR)) };
+    return { botId: b.orcaBotId, dir: path49.resolve(expandHome(typeof set === "string" && set.trim() ? set.trim() : DEFAULT_PROJECTS_DIR)) };
   });
 }
 function engineLook(paths) {
@@ -26574,13 +26696,13 @@ function engineRun(d, botId) {
   const state = readState(home);
   const botHome = d.botHome(botId);
   if (!state.ready || !state.command || !botHome) return null;
-  return { command: state.command, env: state.mode === "managed" ? engineEnv(home) : {}, scripts: path48.join(botHome, SCRIPTS), run: realRun };
+  return { command: state.command, env: state.mode === "managed" ? engineEnv(home) : {}, scripts: path49.join(botHome, SCRIPTS), run: realRun };
 }
 function createVideo(d) {
   const bundle = bundleChannel(d.pluginDir, d.editionChannel);
   let host = null;
   const start = (options) => {
-    host ??= import(pathToFileURL(path48.join(d.pluginDir, "studio-embed", bundle, "studio-host.mjs")).href);
+    host ??= import(pathToFileURL(path49.join(d.pluginDir, "studio-embed", bundle, "studio-host.mjs")).href);
     return lazyRelay(host.then((m) => m.start(options)));
   };
   const studio = new StudioService({
@@ -26644,20 +26766,20 @@ function lazyRelay(real) {
 
 // app/frame/src/image-engine/image-engine-install.ts
 import { createHash as createHash9 } from "node:crypto";
-import { createReadStream, createWriteStream, existsSync as existsSync38, mkdirSync as mkdirSync28, renameSync as renameSync16, rmSync as rmSync26, statSync as statSync11 } from "node:fs";
-import os5 from "node:os";
-import path50 from "node:path";
+import { createReadStream, createWriteStream, existsSync as existsSync39, mkdirSync as mkdirSync28, renameSync as renameSync16, rmSync as rmSync26, statSync as statSync12 } from "node:fs";
+import os6 from "node:os";
+import path51 from "node:path";
 
 // app/frame/src/image-engine/image-engine-state.ts
-import { existsSync as existsSync37, mkdirSync as mkdirSync27 } from "node:fs";
-import path49 from "node:path";
+import { existsSync as existsSync38, mkdirSync as mkdirSync27 } from "node:fs";
+import path50 from "node:path";
 var IMAGE_STATE_FILE = "maubots-image-engine.json";
-var imageEngineHome = (paths) => path49.join(paths.root, "image-engine");
-var imageStatePath = (home) => path49.join(home, IMAGE_STATE_FILE);
+var imageEngineHome = (paths) => path50.join(paths.root, "image-engine");
+var imageStatePath = (home) => path50.join(home, IMAGE_STATE_FILE);
 var MODEL_FILES = { birefnet: "BiRefNet-general-epoch_244.onnx", isnet: "isnet-general-use.onnx" };
 var MODEL_FILE = MODEL_FILES.birefnet;
-var modelPath = (home, kind = "birefnet") => path49.join(home, "models", kind, MODEL_FILES[kind]);
-var imageVenvPython = (home, platform = process.platform) => platform === "win32" ? path49.join(home, "runtime", "venv", "Scripts", "python.exe") : path49.join(home, "runtime", "venv", "bin", "python");
+var modelPath = (home, kind = "birefnet") => path50.join(home, "models", kind, MODEL_FILES[kind]);
+var imageVenvPython = (home, platform = process.platform) => platform === "win32" ? path50.join(home, "runtime", "venv", "Scripts", "python.exe") : path50.join(home, "runtime", "venv", "bin", "python");
 var IMAGE_STEP_IDS = ["python", "packages", "model", "check"];
 var IMAGE_STEP_LABELS = {
   python: "Chu\u1EA9n b\u1ECB Python 3.10 tr\u1EDF l\xEAn",
@@ -26689,7 +26811,7 @@ function readImageState(home) {
 }
 function writeImageState(home, state, now = /* @__PURE__ */ new Date()) {
   const next = { ...state, updatedAt: now.toISOString() };
-  if (!existsSync37(home)) mkdirSync27(home, { recursive: true, mode: 448 });
+  if (!existsSync38(home)) mkdirSync27(home, { recursive: true, mode: 448 });
   writeJsonAtomic(imageStatePath(home), next);
   return next;
 }
@@ -26778,10 +26900,10 @@ var ImageEngineInstall = class {
     return this.running !== null;
   }
   totalBytes() {
-    return (this.d.totalmem ?? os5.totalmem)();
+    return (this.d.totalmem ?? os6.totalmem)();
   }
   osRelease() {
-    return (this.d.release ?? os5.release)();
+    return (this.d.release ?? os6.release)();
   }
   /** The cut-out model this machine uses, and the url and hash it is fetched with. */
   chosen() {
@@ -26819,12 +26941,12 @@ var ImageEngineInstall = class {
     const platform = this.d.platform ?? process.platform;
     if (this.state.steps[id].status !== "done") return false;
     if (id === "python") return this.state.python !== null;
-    if (id === "packages") return existsSync38(imageVenvPython(this.d.home, platform));
+    if (id === "packages") return existsSync39(imageVenvPython(this.d.home, platform));
     if (id === "model") {
       const m = this.state.model;
       try {
         const want = this.chosen();
-        return !!m && (m.kind ?? "birefnet") === want.kind && existsSync38(m.path) && statSync11(m.path).size === m.bytes && m.sha256 === want.sha256;
+        return !!m && (m.kind ?? "birefnet") === want.kind && existsSync39(m.path) && statSync12(m.path).size === m.bytes && m.sha256 === want.sha256;
       } catch {
         return false;
       }
@@ -26886,7 +27008,7 @@ var ImageEngineInstall = class {
     return null;
   }
   env() {
-    return { PIP_CACHE_DIR: path50.join(this.d.home, "runtime", "pip-cache"), PIP_DISABLE_PIP_VERSION_CHECK: "1", PIP_NO_INPUT: "1", PYTHONNOUSERSITE: "1" };
+    return { PIP_CACHE_DIR: path51.join(this.d.home, "runtime", "pip-cache"), PIP_DISABLE_PIP_VERSION_CHECK: "1", PIP_NO_INPUT: "1", PYTHONNOUSERSITE: "1" };
   }
   /** Step 2. */
   async packages() {
@@ -26897,9 +27019,9 @@ var ImageEngineInstall = class {
     if (!py) return this.stop("packages", "step_failed", 'Ch\u01B0a c\xF3 Python: b\u1EA5m "Th\u1EED l\u1EA1i".');
     const quick = { env: this.env(), timeoutMs: STEP_TIMEOUT_MS2 };
     const venv = imageVenvPython(d.home, platform);
-    const venvDir = path50.join(d.home, "runtime", "venv");
+    const venvDir = path51.join(d.home, "runtime", "venv");
     const started = Date.now();
-    if (!existsSync38(venv)) {
+    if (!existsSync39(venv)) {
       let made = await d.run(py.path, [...py.args ?? [], "-m", "venv", venvDir], quick);
       if (made.code !== 0 && py.source !== "fetched") {
         this.step("packages", "running", "Python c\u1EE7a m\xE1y kh\xF4ng t\u1EA1o \u0111\u01B0\u1EE3c m\xF4i tr\u01B0\u1EDDng \u1EA3o: \u0111ang t\u1EA3i Python 3.12 v\xE0o th\u01B0 m\u1EE5c engine \u1EA3nh");
@@ -26943,9 +27065,9 @@ ${pip.stdout}`)) {
     const model = this.chosen();
     const final = modelPath(d.home, model.kind);
     const part = `${final}.part`;
-    mkdirSync28(path50.dirname(final), { recursive: true, mode: 448 });
+    mkdirSync28(path51.dirname(final), { recursive: true, mode: 448 });
     const doFetch = d.fetchFn ?? ((url, init) => fetch(url, init));
-    let resumed = existsSync38(part) ? statSync11(part).size : 0;
+    let resumed = existsSync39(part) ? statSync12(part).size : 0;
     const resumedFrom = resumed;
     let response = await doFetch(model.url, { headers: resumed > 0 ? { Range: `bytes=${resumed}-` } : {} }).catch((error2) => {
       throw new ModelError("model_failed", `Ch\u01B0a t\u1EA3i \u0111\u01B0\u1EE3c m\xF4 h\xECnh: ${error2 instanceof Error ? error2.message : String(error2)}. Ki\u1EC3m tra m\u1EA1ng r\u1ED3i b\u1EA5m "Th\u1EED l\u1EA1i": ph\u1EA7n \u0111\xE3 t\u1EA3i \u0111\u01B0\u1EE3c gi\u1EEF l\u1EA1i.`);
@@ -26988,7 +27110,7 @@ ${pip.stdout}`)) {
       throw new ModelError("model_bad", `M\xF4 h\xECnh t\u1EA3i v\u1EC1 sai m\xE3 b\u0103m (${sha2562.slice(0, 12)}\u2026, c\u1EA7n ${model.sha256.slice(0, 12)}\u2026): \u0111\xE3 xo\xE1 file, b\u1EA5m "Th\u1EED l\u1EA1i" \u0111\u1EC3 t\u1EA3i l\u1EA1i t\u1EEB \u0111\u1EA7u.`);
     }
     renameSync16(part, final);
-    return { bytes: statSync11(final).size, resumed: resumedFrom, sha256: sha2562 };
+    return { bytes: statSync12(final).size, resumed: resumedFrom, sha256: sha2562 };
   }
   /** Step 3. A model already in place with the right hash is kept and nothing is downloaded. */
   async model() {
@@ -27005,13 +27127,13 @@ ${pip.stdout}`)) {
     try {
       const other = model.kind === "birefnet" ? "isnet" : "birefnet";
       for (const f of [modelPath(d.home, other), `${modelPath(d.home, other)}.part`]) rmSync26(f, { force: true });
-      if (existsSync38(final) && await sha256OfFile(final) === model.sha256) {
-        const bytes = statSync11(final).size;
+      if (existsSync39(final) && await sha256OfFile(final) === model.sha256) {
+        const bytes = statSync12(final).size;
         done(bytes, model.sha256);
         this.step("model", "done", `M\xF4 h\xECnh ${MODEL_FILES[model.kind]} \u0111\xE3 c\xF3: ${mb(bytes)}, m\xE3 b\u0103m kh\u1EDBp`, { bytes, kind: model.kind, downloaded: false, ms: Date.now() - started });
         return null;
       }
-      if (existsSync38(final)) rmSync26(final, { force: true });
+      if (existsSync39(final)) rmSync26(final, { force: true });
       const got = await this.download();
       done(got.bytes, got.sha256);
       this.step("model", "done", `\u0110\xE3 t\u1EA3i m\xF4 h\xECnh ${MODEL_FILES[model.kind]} ${mb(got.bytes)}, m\xE3 b\u0103m kh\u1EDBp`, { bytes: got.bytes, kind: model.kind, downloaded: true, resumedFrom: got.resumed, ms: Date.now() - started });
@@ -27436,7 +27558,7 @@ function activate(orca) {
   handle("bot.notes.get", async ({ botId }) => botsService.notes(botId));
   handle("bot.notes.save", async ({ botId, soul, skills }) => botsService.saveNotes(botId, { soul, skills }));
   handle("bot.conflicts.list", async ({ botId }) => ({ conflicts: botsService.conflicts(botId) }));
-  handle("bot.conflicts.resolve", ({ botId, path: path51, choice }) => botsService.resolve(botId, path51, choice));
+  handle("bot.conflicts.resolve", ({ botId, path: path52, choice }) => botsService.resolve(botId, path52, choice));
   handle("bot.offer", ({ viaBotId, templateId, name, agent }) => botsService.offer(viaBotId, templateId, name, agent));
   handle("groups.list", async ({ botId, connectionId, search }) => ({ groups: botsService.groups(botId, connectionId, search) }));
   handle("messages.list", async ({ botId, connectionId, conversationId }) => ({ messages: botsService.messages(botId, connectionId, conversationId) }));
@@ -27452,6 +27574,12 @@ function activate(orca) {
   handle("studio.subscribe", ({ project }) => studio.subscribe(project));
   handle("studio.unsubscribe", ({ id }) => studio.unsubscribe(id));
   handle("studio.reveal", ({ project, path: file2 }) => studio.reveal(project, file2));
+  handle("studio.folders", (input) => studio.folders(input?.path));
+  handle("studio.folder.choose", ({ path: dir }) => studio.chooseFolder(dir));
+  handle("studio.folder.cancel", () => {
+    studio.cancelPick();
+    return { ok: true };
+  });
   handle("video.current", () => video.current());
   handle("video.job.get", ({ project, name }) => video.job(project, name));
   handle("video.edit.apply", ({ project, name, sha256: sha2562, op }) => video.apply(project, name, sha2562, op));

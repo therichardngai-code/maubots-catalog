@@ -62,3 +62,25 @@ body { margin: 0; background: var(--mb-bg); color: var(--mb-text); font: 14px/1.
 .ps-steps .failed { color: var(--mb-danger); }
 .ps-comment { display: flex; gap: 6px; }
 .ps-comment textarea { flex: 1; min-height: 42px; resize: vertical; }
+
+/* The folder chooser over the Studio page ("Open folder…") */
+.mb-pick { position: fixed; inset: 0; z-index: 50; background: #000a; display: flex; align-items: center; justify-content: center; }
+.mb-pick-box { background: var(--mb-panel); color: var(--mb-text); border: 1px solid var(--mb-line); border-radius: 10px; padding: 16px; width: min(640px, 94vw); max-height: 86vh; display: flex; flex-direction: column; gap: 10px; }
+.mb-pick-box h2 { margin: 0; font-size: 16px; }
+.mb-pick-starts { display: flex; flex-wrap: wrap; gap: 6px; }
+.mb-pick-starts .mb-btn { border-color: var(--mb-line); }
+.mb-pick-trail { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; color: var(--mb-muted); }
+.mb-crumb { background: transparent; color: var(--mb-text); border: 0; border-radius: 4px; padding: 2px 6px; font: inherit; cursor: pointer; }
+.mb-crumb:hover { background: #232836; }
+.mb-pick-list { flex: 1; min-height: 160px; overflow: auto; margin: 0; padding: 0; border: 1px solid var(--mb-line); border-radius: 8px; background: var(--mb-bg); }
+.mb-pick-list li { list-style: none; }
+.mb-pick-item { display: block; width: 100%; text-align: left; background: transparent; color: var(--mb-text); border: 0; padding: 7px 10px; font: inherit; cursor: pointer; }
+.mb-pick-item::before { content: "📁 "; }
+.mb-pick-item.up::before { content: ""; }
+.mb-pick-item:hover, .mb-pick-item:focus-visible { background: #232836; }
+.mb-pick-note { margin: 0; min-height: 1.4em; color: var(--mb-warn); font-size: 12.5px; }
+.mb-pick-form { display: flex; gap: 6px; }
+.mb-pick-form input { flex: 1; background: var(--mb-bg); color: var(--mb-text); border: 1px solid var(--mb-line); border-radius: 6px; padding: 6px 8px; font: inherit; }
+.mb-pick-form .mb-btn { border-color: var(--mb-line); }
+.mb-pick-foot { display: flex; gap: 8px; }
+.mb-pick-spacer { flex: 1; }
