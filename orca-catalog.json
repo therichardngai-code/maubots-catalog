@@ -8,6 +8,33 @@
       "description": "Khung MauBots: cài các bot mẫu vào bot Orca của tổ chức.",
       "releases": [
         {
+          "version": "1.5.2",
+          "commit": "c8bf86cfb025f52423ce89340ab50b290ab56070",
+          "contentHash": "50848cde7faff1c9c040937692d77b192168351f6a3f6a3ac9e8fe98d3490759",
+          "execution": "trusted-worker",
+          "minimumOrca": "1.4.248",
+          "name": "MauBots",
+          "contributes": [
+            {
+              "kind": "panels",
+              "name": "MauBots"
+            },
+            {
+              "kind": "commands",
+              "name": "MauBots: Xem trạng thái"
+            },
+            {
+              "kind": "statusBarItems",
+              "name": "MauBots: khởi động"
+            }
+          ],
+          "capabilities": [
+            "storage:own",
+            "secrets:own",
+            "notifications:show"
+          ]
+        },
+        {
           "version": "1.5.1",
           "commit": "301cbf737ace8b0704f36b1b375e73691d38b997",
           "contentHash": "517b6fdee8e9ddfcc31ce8563a505b647301eca2b79e1d3e914ac9b3008fc9b0",
