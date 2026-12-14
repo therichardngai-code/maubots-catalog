@@ -1,0 +1,47 @@
+{
+  "catalogVersion": 2,
+  "name": "MauBots",
+  "owner": "MauBots",
+  "plugins": [
+    {
+      "name": "MauBots",
+      "description": "Khung MauBots: cài các bot mẫu vào bot Orca của tổ chức.",
+      "releases": [
+        {
+          "version": "1.5.1",
+          "commit": "301cbf737ace8b0704f36b1b375e73691d38b997",
+          "contentHash": "517b6fdee8e9ddfcc31ce8563a505b647301eca2b79e1d3e914ac9b3008fc9b0",
+          "execution": "trusted-worker",
+          "minimumOrca": "1.4.248",
+          "name": "MauBots",
+          "contributes": [
+            {
+              "kind": "panels",
+              "name": "MauBots"
+            },
+            {
+              "kind": "commands",
+              "name": "MauBots: Xem trạng thái"
+            },
+            {
+              "kind": "statusBarItems",
+              "name": "MauBots: khởi động"
+            }
+          ],
+          "capabilities": [
+            "storage:own",
+            "secrets:own",
+            "notifications:show"
+          ]
+        }
+      ],
+      "id": "therichardngai-code.maubots",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/therichardngai-code/maubots-catalog.git",
+        "ref": "main",
+        "path": "maubots"
+      }
+    }
+  ]
+}
