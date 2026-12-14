@@ -18653,10 +18653,16 @@ async function rollbackBot(deps) {
 function agentFlag(agent) {
   return agent && /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/.test(agent.id) ? ` --agent ${agent.id}` : "";
 }
+function commandValue(text3) {
+  return text3.replace(/["`$%]/g, "").replace(/\s+/g, " ").trim();
+}
+function offerPurpose(templateName) {
+  return `L\xE0m vi\u1EC7c theo template ${commandValue(templateName)} c\u1EE7a MauBots`;
+}
 function offerMessage(input) {
   return [
     `Khung MauBots nh\u1EDD em t\u1EA1o gi\xFAp m\u1ED9t bot m\u1EDBi cho "${input.templateName}".`,
-    `H\xE3y ch\u1EA1y \u0111\xFAng l\u1EC7nh n\xE0y m\u1ED9t l\u1EA7n: orca bot create --offer${agentFlag(input.agent)} --name "${input.name}" --purpose "${input.purpose}"`,
+    `H\xE3y ch\u1EA1y \u0111\xFAng l\u1EC7nh n\xE0y m\u1ED9t l\u1EA7n: orca bot create --offer${agentFlag(input.agent)} --name "${commandValue(input.name)}" --purpose "${commandValue(input.purpose)}"`,
     ...agentFlag(input.agent) ? ["N\u1EBFu l\u1EC7nh b\xE1o kh\xF4ng bi\u1EBFt c\u1EDD --agent, ch\u1EA1y l\u1EA1i \u0111\xFAng nh\u01B0 tr\xEAn nh\u01B0ng b\u1ECF --agent; kh\xE1ch s\u1EBD \u0111\u1ED5i agent tr\xEAn th\u1EBB."] : [],
     'R\u1ED3i tr\u1EA3 l\u1EDDi ch\u1EC9 b\u1EB1ng d\xF2ng JSON m\xE0 l\u1EC7nh in ra. N\u1EBFu l\u1EC7nh b\xE1o t\xEAn \u0111\xE3 c\xF3 ho\u1EB7c kh\xF4ng t\u1EA1o \u0111\u01B0\u1EE3c th\u1EBB, tr\u1EA3 l\u1EDDi {"offered":false} k\xE8m l\xFD do ng\u1EAFn.'
   ].join("\n");
@@ -19145,7 +19151,7 @@ var BotsService = class {
     const pack = this.pack(templateId);
     const via = (await this.roster()).find((b) => b.id === viaBotId);
     if (!via) return { offered: false, chat: null, reason: "Bot \u0111\xF3 kh\xF4ng c\xF2n trong Orca." };
-    return sendOffer({ cli: this.d.cli() }, via, { name, agent, templateName: pack.manifest.name, purpose: `L\xE0m vi\u1EC7c theo template "${pack.manifest.name}" c\u1EE7a MauBots` });
+    return sendOffer({ cli: this.d.cli() }, via, { name, agent, templateName: pack.manifest.name, purpose: offerPurpose(pack.manifest.name) });
   }
 };
 
@@ -24329,7 +24335,14 @@ var StoreService = class {
   frameNotice() {
     return this.h.frame.notice;
   }
-  async store() {
+  /**
+   * The catalog with each template's state. The lease is renewed first when this computer is signed in, so a grant or a
+   * paid transfer made on the server since the last lease shows now; a refresh that fails keeps the lease held. `renew:
+   * false` is for a reload the worker's own events cause (a renewal posts them): it reads the lease as it is, so a
+   * renewal never answers itself with another one.
+   */
+  async store(opts = {}) {
+    if (opts.renew !== false) await this.renewLease();
     const lease = this.h.license.leasePayload();
     const state = this.h.license.state();
     try {
@@ -24347,9 +24360,15 @@ var StoreService = class {
       return { items: [], offline: true, fetchedAt: null, license: this.licenseView(state), frameUpdate: this.frameNotice(), error: error2 instanceof Error ? error2.message : String(error2) };
     }
   }
+  /** One lease refresh; every failure (offline, seat released, a refusal) leaves what the client holds and is read from its state. */
+  async renewLease() {
+    const { open: open2, status } = this.h.license.state();
+    if (open2 || status !== "active" && status !== "offline") return;
+    await this.h.license.refresh().catch(() => void 0);
+  }
   async trial(product) {
     await this.h.license.startTrial(product);
-    return this.store();
+    return this.store({ renew: false });
   }
   order(item, promoCode) {
     return this.h.orders.create(item, promoCode);
@@ -27446,7 +27465,7 @@ function activate(orca) {
   handle("license.cancelSignIn", async () => store.licenseView(await license.cancelSignIn()));
   handle("license.activateKey", async ({ key }) => store.licenseView(await license.activateKey(key)));
   handle("license.release", async () => store.licenseView(await license.release()));
-  handle("store.catalog", () => store.store());
+  handle("store.catalog", (input) => store.store({ renew: input?.renew }));
   handle("store.trial", ({ product }) => store.trial(product));
   handle("store.order", ({ item, promoCode }) => store.order(item, promoCode));
   handle("store.orderStatus", ({ orderId }) => store.orderStatus(orderId));

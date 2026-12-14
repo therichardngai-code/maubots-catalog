@@ -2,7 +2,7 @@
   "manifestVersion": 2,
   "id": "maubots",
   "name": "MauBots",
-  "version": "1.5.1",
+  "version": "1.5.2",
   "description": "Khung MauBots: cài các bot mẫu vào bot Orca của tổ chức, nối Pancake, Nhanh và Telegram, mỗi bot dùng kết nối riêng của mình.",
   "license": "UNLICENSED",
   "engines": {

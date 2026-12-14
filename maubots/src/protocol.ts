@@ -407,7 +407,8 @@ declare module 'orca' {
     'license.activateKey': { input: { key: string }; output: LicenseView }
     /** Gỡ máy này: gives this computer's seat back. */
     'license.release': { output: LicenseView }
-    'store.catalog': { output: StoreState }
+    /** `renew: false` reads the lease as the worker holds it; without it the worker asks the server for a new lease first. */
+    'store.catalog': { input: { renew?: boolean }; output: StoreState }
     'store.trial': { input: { product: string }; output: StoreState }
     'store.order': { input: { item: string; promoCode?: string }; output: OrderPanelView }
     'store.orderStatus': { input: { orderId: string }; output: { orderId: string; status: string; paidAt: string | null; paid: boolean } }

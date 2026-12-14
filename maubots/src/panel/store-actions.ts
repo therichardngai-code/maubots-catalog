@@ -16,15 +16,16 @@ export const vnDate = (iso: string) => new Date(iso).toLocaleDateString('vi-VN',
 /** Asks for the license and the store once, and listens to the worker's events. Called once when the panel opens. */
 export function wireStoreEvents(): void {
   orca.plugin.on('license.changed', (license) => patch({ license, ...(ui.store ? { store: { ...ui.store, license } } : {}) }))
-  orca.plugin.on('store.changed', () => void loadStore())
+  orca.plugin.on('store.changed', () => void loadStore({ renew: false }))
   orca.plugin.on('frame.updateAvailable', ({ notice }) => patch({ frameNotice: notice }))
   void request('license.state').then((license) => patch({ license })).catch(() => undefined)
   void loadStore()
 }
 
-export async function loadStore(): Promise<void> {
+/** Reads the store. It renews the lease first, except for a reload the worker's own `store.changed` asks for: that event follows a renewal. */
+export async function loadStore(opts: { renew?: boolean } = {}): Promise<void> {
   try {
-    const store = await request('store.catalog')
+    const store = await request('store.catalog', opts.renew === false ? { renew: false } : {})
     patch({ store, license: store.license, frameNotice: store.frameUpdate })
   } catch (e) {
     patch({ error: e instanceof Error ? e.message : String(e) })
